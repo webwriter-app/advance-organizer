@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Advance Organizer (`@webwriter/advance-organizer@2.1.3`)
-[License: MIT](LICENSE) · Version 2.1.3 · `npm install @webwriter/advance-organizer`
+# Advance Organizer (`@webwriter/advance-organizer@2.2.0`)
+[License: MIT](LICENSE) · Version 2.2.0 · `npm install @webwriter/advance-organizer`
 
 Create concept maps and mind maps that introduce topics and link concepts to learning content.
 <!-- webwriter:metadata:end -->
