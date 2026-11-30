@@ -86,6 +86,7 @@ describe("<webwriter-advance-organizer> conversions", function () {
     it("publishes the concept whose page is open", async function () {
       const { openPage, closePage } = await import("./helpers");
       const mounted = await mount({ edit: "fake" });
+      must(mounted.constructor.signals?.openConcept?.shape === "string", "not declared in static signals");
       must(mounted.signals.openConcept.get() === "", "not empty at start");
       openPage(mounted, "n2"); await settle(4);
       must(mounted.signals.openConcept.get() === "B", mounted.signals.openConcept.get());

@@ -52,30 +52,24 @@ import { cache } from "lit/directives/cache.js";
 import { guard } from "lit/directives/guard.js";
 
 /**
- * A visual advance organizer: a canvas of labeled boxes, connecting arrows and images
- * that gives learners an overview of a topic before they study it in detail.
+ * A concept map or mind map that introduces a topic before learners study it: concept boxes joined
+ * by arrows whose labels name the relation, optionally with pictures. Readers see the whole map, can
+ * pan and zoom, and open a concept that has a page to read it in place of the map. Content: the data
+ * block `<script type="application/json" slot="data">` with the nodes, edges and images, then one
+ * `<webwriter-advance-organizer-page node-id="…">` for each concept that readers can open. The
+ * organizer has no attributes to set.
  *
- * @slot - The pages of the advance organizer, as `<webwriter-advance-organizer-page>` elements.
+ * @data {schemas/organizer.schema.json} - The map: concepts with their position, shape, colors and label, the labeled lines between them, and pictures.
  *
- * @part canvas - The canvas with the nodes, edges and images.
- * @part page - A page of the advance organizer: the section that holds the page content (printed and shown when opened).
+ * @slot data - The data block.
+ * @slot - The concept pages, as `<webwriter-advance-organizer-page>` elements whose `node-id` is the `id` of a node.
  *
- * Keyboard: with the canvas focused in edit mode, Enter selects the first item (and then edits the
- * label of the selected node or edge), Tab and Shift+Tab step through the items, arrow keys move the
- * selection, C adds a concept, R connects two selected concepts (or starts drawing a relation),
- * I adds an image. Readers reach every node that has a page with Tab and open it with Enter or Space.
+ * @csspart canvas - The canvas with the nodes, edges and images.
+ * @csspart page - The section that shows one concept page below a header with its number and the concept label; shown when opened and when printing.
  *
- * Conversions: a nested `ul` or `ol` becomes a tree of concepts with arrows from each item to its
- * sub-items (the item text only; lists in an item are its sub-items). The concepts become a nested
- * `ul` again: roots are the concepts without an incoming arrow and sub-items follow the arrows from
- * top to bottom. Edge labels, styles, images and linked pages are not part of the list. Files:
- * `.json` imports and exports the organizer data (nodes, edges, images; linked pages are not
- * included), `image/svg+xml` exports a picture of the canvas (labels as plain text).
- *
- * Signal `openConcept` (string): the label of the concept whose page is open, empty when none is.
- *
- * Theme: text uses `--ww-text-color` and `--ww-font-family`; selection and focus use `--ww-theme-accent-1`
- * (or `--ao-selection-color`). Node and edge colors are authored data and do not follow the theme.
+ * @cssprop --ao-selection-color - Color of the selection outlines and handles while editing and of the keyboard focus ring on concepts. Defaults to `--ww-theme-accent-1`, then `#3b82f6`.
+ * @cssprop --ww-text-color - Text color of the pages, their headers and the controls. Defaults to the inherited color; labels have their own `color`.
+ * @cssprop --ww-font-family - Font of the labels, pages and controls. Defaults to the inherited font.
  */
 
 @customElement("webwriter-advance-organizer")
@@ -134,6 +128,11 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
     },
   };
 
+  static override signals = {
+    /** The label text of the concept whose page is open, or an empty string while the map is shown. Not stored in the document. */
+    openConcept: { shape: "string", label: "Open concept" },
+  };
+
   static override optionGroups = {
     organizer: {
       label: (widget: { msg: MsgFn }) => widget.msg("Organizer"),
@@ -148,13 +147,14 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
     load: (locale) => import(`../../localization/generated/${locale}.ts`),
     drawer: true,
   });
+  /** @internal Localized message lookup, also used by the labels of `actions` and `optionGroups`. */
   readonly msg = this.localize.msg;
 
   #permissions = new Permissions(this);
 
   #openConcept = signal("");
 
-  /** @internal */
+  /** @internal The readable signals that `static signals` declares. */
   readonly signals = { openConcept: computed(() => this.#openConcept.get()) };
 
   #data = jsonData(this, {
@@ -180,26 +180,15 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
   })
   accessor pages = new PageController(this, this.doc);
 
-  /**
-   * The nodes of the advance organizer. Each node has an `id` that edges refer to and that
-   * links it to the page with that `node-id`, a `position` and `dimension` in canvas
-   * coordinates, a `label` and a `style`.
-   */
+  /** The concepts: the `nodes` of the data block. Assigning the property replaces them and rewrites the block. */
   @property({ type: Array, attribute: false, state: true })
   accessor nodes: Node[] = [];
 
-  /**
-   * The edges of the advance organizer. Each edge refers to its `source` and `target`
-   * node by `id`, anchored at a fixed side of the node (`sourcePosition`/`targetPosition`),
-   * and can carry a `label` and a `style` including arrow heads at either end.
-   */
+  /** The lines between concepts: the `edges` of the data block. Assigning the property replaces them and rewrites the block. */
   @property({ type: Array, attribute: false, state: true })
   accessor edges: Edge[] = [];
 
-  /**
-   * The images placed on the canvas. Each image has a `position` and `dimension` in canvas
-   * coordinates and a `src` stored as a data URL.
-   */
+  /** The pictures: the `images` of the data block. Assigning the property replaces them and rewrites the block. */
   @property({ type: Array, attribute: false, state: true })
   accessor images: Image[] = [];
 
@@ -306,6 +295,10 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
     insertNode(this.canvas.insertPosition(), this.canvas);
   };
 
+  /**
+   * Adds a "New concept" node (preset Topic A, 160 × 80) near the center of the view and selects it,
+   * like the Add concept action. Does nothing while a page is open.
+   */
   addNode(): void { this._insertNode(); }
 
   private _insertImage = (): void => {
@@ -313,6 +306,11 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
     void pickAndInsertImages(this.canvas.insertPosition(), this.canvas);
   };
 
+  /**
+   * Opens a file picker and places the chosen images near the center of the view as data URLs
+   * (re-encoded as WebP, except SVG and GIF), like the Add image action. Does nothing while a page
+   * is open.
+   */
   addImage(): void { this._insertImage(); }
 
   /** @internal */
