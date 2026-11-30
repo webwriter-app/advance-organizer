@@ -8,18 +8,25 @@ import {
 import { styles } from "./webwriter-advance-organizer-page.styles";
 
 /**
- * A page of a `<webwriter-advance-organizer>`: the content shown when a learner clicks on
- * the node it belongs to. Pages are children of the advance organizer and are linked to a
- * node by their `node-id`.
+ * The detail page of one concept in a `<webwriter-advance-organizer>`: flow content (headings,
+ * paragraphs, lists, images, media, other widgets) that readers see when they open that concept.
+ * It is only valid as a direct child of the organizer, with `node-id` set to the `id` of a node in
+ * the organizer's data block; one page per node.
  *
- * A page holds arbitrary content – text, images, other widgets – and stays hidden until
- * its node is opened. Pages are managed by the advance organizer, adding a page to a node
- * in the toolbar creates one, and removing the node removes its page again.
+ * The page stays hidden until its concept is opened, and then replaces the map below a header
+ * with the page number and the concept label. Printing shows all pages after the map. In the
+ * editor, adding a page to a concept in the toolbar creates the element, and deleting the
+ * concept removes its page.
  *
  * @slot - The page content.
  */
 @customElement("webwriter-advance-organizer-page")
 export class WebwriterAdvanceOrganizerPage extends LitElementWw {
+  /**
+   * Required: the `id` of the organizer node this page belongs to, e.g. `node-id="sun"`; that
+   * node then shows a badge that opens the page. A page whose `node-id` matches no node is never
+   * shown and gets removed.
+   */
   @property({ type: String, attribute: "node-id", reflect: true })
   accessor nodeId: string | null = null;
 

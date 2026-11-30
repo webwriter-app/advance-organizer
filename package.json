@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/advance-organizer",
-  "version": "2.1.3",
+  "version": "2.2.0",
   "description": "Create concept maps and mind maps that introduce topics and link concepts to learning content.",
   "keywords": [
     "webwriter-widget",
@@ -219,6 +219,7 @@
     "./preview/ta": "./assets/preview-ta.mp4",
     "./preview/th": "./assets/preview-th.mp4",
     "./editing-config.json": "./editing-config.json",
+    "./schemas/*": "./schemas/*",
     "./custom-elements.json": "./custom-elements.json"
   },
   "editingConfig": {
