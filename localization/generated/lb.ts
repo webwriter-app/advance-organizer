@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `D’Datei konnt net gelies ginn. Probéier nach eng Kéier oder wiel eng aner Datei.`,
       's0520016b18aadf60': `Bidirektional`,
 's0bc31719aa7a8f43': `Ausschneiden`,
 's109991b0423f1512': `Violett`,

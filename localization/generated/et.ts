@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Seda faili ei õnnestunud lugeda. Palun proovi uuesti või vali teine fail.`,
       's0520016b18aadf60': `Kahepoolne`,
 's0bc31719aa7a8f43': `Lõika`,
 's109991b0423f1512': `Lilla`,

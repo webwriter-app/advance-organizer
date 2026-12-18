@@ -266,6 +266,10 @@
 <trans-unit id="sb3a97475cf766cba">
   <source>Add concepts via the toolbar above.</source>
 <target>Додајте поимове помоћу горње алатне траке.</target></trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Датотеката не можеше да се прочита. Обиди се повторно или избери друга датотека.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

@@ -1,5 +1,6 @@
 /// <reference types="mocha" />
 import "mocha/mocha.js";
+import { insertImages } from "../src/components/canvas/insert";
 import { getMochaConfig } from "@webwriter/build/test";
 import { warnings, mount, reset, mountPoint, canvasOf, svgOf, view, dataOf, nodeEl, center, fire, mouse, dragOn, wheel, key, must, near, zoomButton, click, closePage, openPage, settle, frame, until } from "./helpers";
 
@@ -60,6 +61,8 @@ describe("<webwriter-advance-organizer> in edit mode", function () {
     it("ignores keys while a label is edited", async function () {
       await select("n1"); key(svgOf(w), "Enter"); await settle(4);
       const editor = canvasOf(w).shadowRoot.querySelector(".label-editor"); must(editor, "no label editor");
+      key(editor, "Enter", { isComposing: true }); await settle(2);
+      must(editor.isConnected, "confirming a character closed the label editor");
       const n = dataOf(w).nodes.length; key(editor, "c"); key(editor, "Delete"); await settle(3);
       const same = dataOf(w).nodes.length === n; editor.blur(); key(editor, "Escape"); await settle(3);
       must(same, "keys reached the document");
@@ -229,6 +232,18 @@ describe("<webwriter-advance-organizer> in edit mode", function () {
       must(key(svgOf(w), "Backspace") === false, "Backspace not consumed"); await settle(3);
       must(!dataOf(w).nodes.some((n: any) => n.id === "n2") && dataOf(w).edges.length === 0, "concept or relation remains");
       must(!w.querySelector('[node-id="n2"]') && dataOf(w).keep === "me", "page or data");
+    });
+    it("rejects oversized or invalid images before adding them to the canvas", async function () {
+      const target = canvasOf(w);
+      const file = new File(["not an image"], "invalid.png", { type: "image/png" });
+      await insertImages([file], { x: 0, y: 0 }, target);
+      await settle(2);
+      must(target.shadowRoot.querySelector('[role="alert"]')?.textContent.includes("could not be read"), "image error");
+      Object.defineProperty(file, "size", { value: 8 * 1024 * 1024 + 1 });
+      await insertImages([file], { x: 0, y: 0 }, target);
+      await settle(2);
+      must(target.imageError.includes("8 MiB") && !dataOf(w).images.length, "size limit");
+      target.imageError = "";
     });
     it("deletes a selected image with Backspace", async function () {
       const image = w.doc.addImage({ position: { x: 0, y: 180 }, dimension: { width: 80, height: 60 }, src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>" }); await settle(3);

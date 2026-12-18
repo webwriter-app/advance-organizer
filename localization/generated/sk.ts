@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Tento súbor sa nepodarilo prečítať. Skúste to znovu alebo vyberte iný súbor.`,
       's0520016b18aadf60': `Obousmerné`,
 's0bc31719aa7a8f43': `Vystrihnúť`,
 's109991b0423f1512': `Fialová`,

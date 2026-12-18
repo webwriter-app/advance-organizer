@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `මෙම ගොනුව කියවිය නොහැකි විය. නැවත උත්සාහ කරන්න හෝ වෙනත් ගොනුවක් තෝරන්න.`,
       's0520016b18aadf60': `දෙදිශා`,
 's0bc31719aa7a8f43': `කපන්න`,
 's109991b0423f1512': `දම්`,

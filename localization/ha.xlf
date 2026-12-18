@@ -266,6 +266,10 @@
 <trans-unit id="sb3a97475cf766cba">
   <source>Add concepts via the toolbar above.</source>
 <target>Ƙara ra’ayoyi ta amfani da sandar kayan aiki da ke sama.</target></trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Ba a iya karanta fayil ɗin ba. Sake gwadawa ko zaɓi wani fayil.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

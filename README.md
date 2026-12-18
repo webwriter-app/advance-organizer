@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Advance Organizer (`@webwriter/advance-organizer@2.2.0`)
-[License: MIT](LICENSE) · Version 2.2.0 · `npm install @webwriter/advance-organizer`
+# Advance Organizer (`@webwriter/advance-organizer@2.3.0`)
+[License: MIT](LICENSE) · Version 2.3.0 · `npm install @webwriter/advance-organizer`
 
 Create concept maps and mind maps that introduce topics and link concepts to learning content.
 <!-- webwriter:metadata:end -->
@@ -456,7 +456,7 @@ organizer has no attributes to set.
 - `addNode()`: Adds a "New concept" node (preset Topic A, 160 × 80) near the center of the view and selects it, like the Add concept action. Does nothing while a page is open.
 - `addImage()`: Opens a file picker and places the chosen images near the center of the view as data URLs (re-encoded as WebP, except SVG and GIF), like the Add image action. Does nothing while a page is open.
 
-**Editing config:** `label: Advance Organizer` · `definingAsContext: true` · `content: (webwriter-advance-organizer-page)*` · `importFormats: .json` · `exportFormats: .json, image/svg+xml`
+**Editing config:** `label: Advance Organizer` · `definingAsContext: true` · `content: (webwriter-advance-organizer-page)*`
 
 ## `WebwriterAdvanceOrganizerPage` (`<webwriter-advance-organizer-page>`)
 
@@ -615,4 +615,4 @@ Examples and templates that WebWriter inserts as they are: Concepts of WebWriter
 <!-- webwriter:reference:end -->
 
 ---
-*Generated with @webwriter/build@1.16.0*
+*Generated with @webwriter/build@2.0.0*

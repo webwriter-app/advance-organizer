@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faylni o‘qib bo‘lmadi. Qayta urinib ko‘ring yoki boshqa faylni tanlang.`,
       's0520016b18aadf60': `Ikki tomonlama`,
 's0bc31719aa7a8f43': `Kesish`,
 's109991b0423f1512': `Binafsha`,

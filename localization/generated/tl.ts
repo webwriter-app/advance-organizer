@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Hindi mabasa ang file na ito. Subukan muli o pumili ng ibang file.`,
       's0520016b18aadf60': `Dalawahang direksiyon`,
 's0bc31719aa7a8f43': `Gupitin`,
 's109991b0423f1512': `Lila`,

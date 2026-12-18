@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Файл хонда нашуд. Бори дигар кӯшиш кунед ё файли дигар интихоб кунед.`,
       's0520016b18aadf60': `Дуҷониба`,
 's0bc31719aa7a8f43': `Буридан`,
 's109991b0423f1512': `Бунафш`,

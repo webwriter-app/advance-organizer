@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Hierdie lêer kon nie gelees word nie. Probeer weer of kies ’n ander lêer.`,
       's0520016b18aadf60': `In albei rigtings`,
 's0bc31719aa7a8f43': `Knip`,
 's109991b0423f1512': `Violet`,

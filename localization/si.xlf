@@ -266,6 +266,10 @@
 <trans-unit id="sb3a97475cf766cba">
   <source>Add concepts via the toolbar above.</source>
 <target>ඉහළ මෙවලම් තීරුවෙන් සංකල්ප එක් කරන්න.</target></trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>මෙම ගොනුව කියවිය නොහැකි විය. නැවත උත්සාහ කරන්න හෝ වෙනත් ගොනුවක් තෝරන්න.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

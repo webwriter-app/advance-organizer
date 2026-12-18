@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `এই ফাইলটি পড়া যায়নি। আবার চেষ্টা করুন অথবা অন্য ফাইল বেছে নিন।`,
       's0520016b18aadf60': `দ্বিমুখী`,
 's0bc31719aa7a8f43': `কাটুন`,
 's109991b0423f1512': `বেগুনি`,

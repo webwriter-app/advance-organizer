@@ -42,7 +42,7 @@ describe("<webwriter-advance-organizer> conversions", function () {
     });
     it("lists every concept once, also in a cycle", async function () {
       const data = fixture as any;
-      const apply = await w.importJson(file(JSON.stringify({ ...data, edges: [...data.edges, { id: "e3", source: "b", target: "a", style: {} }] }), "a.json", "application/json"));
+      const apply = await w.importJson([file(JSON.stringify({ ...data, edges: [...data.edges, { id: "e3", source: "b", target: "a", style: {} }] }), "a.json", "application/json")]);
       apply(); await settle(3);
       must(w.toList().querySelectorAll("li").length === 3, w.toList().outerHTML);
     });
@@ -51,7 +51,7 @@ describe("<webwriter-advance-organizer> conversions", function () {
   describe("files", function () {
     it("imports a valid file and replaces the content only when applied", async function () {
       const before = labels(w).join();
-      const apply = await w.importJson(file(JSON.stringify(fixture), "organizer.json", "application/json"));
+      const apply = await w.importJson([file(JSON.stringify(fixture), "organizer.json", "application/json")]);
       must(labels(w).join() === before, "changed before apply");
       apply(); await settle(3);
       must(labels(w).join() === "Cells,Nucleus,Membrane", labels(w).join());
@@ -60,7 +60,7 @@ describe("<webwriter-advance-organizer> conversions", function () {
       const before = labels(w).join();
       for (const text of ["no json", "[]", JSON.stringify({ nodes: [{ id: "x" }] }), JSON.stringify({ ...fixture, edges: [{ id: "q", source: "a", target: "zz" }] }), JSON.stringify({ ...fixture, images: [{ id: "i", position: { x: 0, y: 0 }, dimension: { width: 1, height: 1 }, src: "https://example.com/a.png" }] })]) {
         let message = "";
-        try { await w.importJson(file(text, "bad.json", "application/json")); } catch (error) { message = (error as Error).message; }
+        try { await w.importJson([file(text, "bad.json", "application/json")]); } catch (error) { message = (error as Error).message; }
         must(message.length > 0, "accepted " + text);
       }
       must(labels(w).join() === before, "changed");
@@ -69,7 +69,7 @@ describe("<webwriter-advance-organizer> conversions", function () {
       const exported = w.exportJson();
       must(exported.name.endsWith(".json") && exported.type === "application/json", "file");
       const sent = JSON.parse(await exported.text());
-      const apply = await w.importJson(exported); apply(); await settle(3);
+      const apply = await w.importJson([exported]); apply(); await settle(3);
       const now = dataOf(w);
       must(JSON.stringify(now.nodes) === JSON.stringify(sent.nodes) && JSON.stringify(now.edges) === JSON.stringify(sent.edges), "round trip differs");
     });
@@ -86,12 +86,12 @@ describe("<webwriter-advance-organizer> conversions", function () {
     it("publishes the concept whose page is open", async function () {
       const { openPage, closePage } = await import("./helpers");
       const mounted = await mount({ edit: "fake" });
-      must(mounted.constructor.signals?.openConcept?.shape === "string", "not declared in static signals");
-      must(mounted.signals.openConcept.get() === "", "not empty at start");
+      must(mounted.signals.openConcept.shape === "string", "missing signal shape");
+      must(mounted.signals.openConcept.signal.get() === "", "not empty at start");
       openPage(mounted, "n2"); await settle(4);
-      must(mounted.signals.openConcept.get() === "B", mounted.signals.openConcept.get());
+      must(mounted.signals.openConcept.signal.get() === "B", mounted.signals.openConcept.signal.get());
       closePage(mounted); await settle(4);
-      must(mounted.signals.openConcept.get() === "", "not cleared");
+      must(mounted.signals.openConcept.signal.get() === "", "not cleared");
     });
   });
 });

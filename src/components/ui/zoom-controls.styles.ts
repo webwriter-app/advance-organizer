@@ -19,6 +19,12 @@ export const zoomControlsStyles = css`
     user-select: none;
   }
 
+  sl-icon-button::part(base) {
+    box-sizing: border-box;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+  }
+
   .zoom-level {
     min-width: 3rem;
     text-align: center;

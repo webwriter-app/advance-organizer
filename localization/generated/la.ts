@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Fasciculus legi non potuit. Iterum tenta aut alium fasciculum elige.`,
       's0520016b18aadf60': `Utrimque`,
 's0bc31719aa7a8f43': `Amputa`,
 's109991b0423f1512': `Violaceus`,

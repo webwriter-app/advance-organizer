@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `无法读取此文件。请重试或选择其他文件。`,
       's0520016b18aadf60': `双向`,
 's0bc31719aa7a8f43': `剪切`,
 's109991b0423f1512': `紫色`,

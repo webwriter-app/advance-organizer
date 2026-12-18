@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ba a iya karanta fayil ɗin ba. Sake gwadawa ko zaɓi wani fayil.`,
       's0520016b18aadf60': `Bangarori biyu`,
 's0bc31719aa7a8f43': `Yanke`,
 's109991b0423f1512': `Shunayya`,

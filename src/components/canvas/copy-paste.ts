@@ -10,9 +10,9 @@ import {
   writePayloadToClipboard,
 } from "../io/clipboard";
 import { filterImageFiles } from "../io/image-import";
-import { CanvasStores, insertImages, insertPayload } from "./insert";
+import { ImageTarget, insertImages, insertPayload } from "./insert";
 
-interface ClipboardHost extends CanvasStores {
+interface ClipboardHost extends ImageTarget {
   readonly editingId: Id | null;
 }
 

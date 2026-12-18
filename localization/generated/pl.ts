@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Nie można odczytać tego pliku. Spróbuj ponownie lub wybierz inny plik.`,
       's0520016b18aadf60': `Dwukierunkowe`,
 's0bc31719aa7a8f43': `Wytnij`,
 's109991b0423f1512': `Fioletowy`,

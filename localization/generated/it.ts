@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Impossibile leggere questo file. Riprova o scegli un altro file.`,
       's0520016b18aadf60': `Bidirezionale`,
 's0bc31719aa7a8f43': `Taglia`,
 's109991b0423f1512': `Viola`,

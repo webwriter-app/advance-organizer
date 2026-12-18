@@ -347,6 +347,10 @@
         <source>Add concepts via the toolbar above.</source>
         <target>Pridėkite sąvokas naudodami viršutinę įrankių juostą.</target>
       </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Šio failo nepavyko perskaityti. Prašome pabandyti dar kartą arba pasirinkti kitą failą.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

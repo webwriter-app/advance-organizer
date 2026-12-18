@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `無法讀取此檔案。請重新嘗試或選擇其他檔案。`,
       's0520016b18aadf60': `雙向`,
 's0bc31719aa7a8f43': `剪下`,
 's109991b0423f1512': `紫色`,

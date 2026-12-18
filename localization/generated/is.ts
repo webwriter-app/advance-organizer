@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ekki tókst að lesa skrána. Reyndu aftur eða veldu aðra skrá.`,
       's0520016b18aadf60': `Tvíátta`,
 's0bc31719aa7a8f43': `Klippa`,
 's109991b0423f1512': `Fjólublátt`,

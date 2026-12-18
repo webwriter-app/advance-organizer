@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `이 파일을 읽을 수 없습니다. 다시 시도하거나 다른 파일을 선택해 주세요.`,
       's0520016b18aadf60': `양방향`,
 's0bc31719aa7a8f43': `잘라내기`,
 's109991b0423f1512': `보라`,

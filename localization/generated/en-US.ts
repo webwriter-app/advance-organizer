@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `This file could not be read. Please try again or choose a different file.`,
       's3c604c5ce842d6f2': `Fit to view`,
 'sc65ea2cf2f21a13a': `Zoom out`,
 's236ae937cbcd6a39': `Zoom in`,

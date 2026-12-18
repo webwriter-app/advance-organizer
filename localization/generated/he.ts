@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `לא ניתן לקרוא את הקובץ. נסו שוב או בחרו קובץ אחר.`,
       's0520016b18aadf60': `דו־כיווני`,
 's0bc31719aa7a8f43': `גזירה`,
 's109991b0423f1512': `סגול`,

@@ -260,6 +260,9 @@
 <trans-unit id="s163eda8ddbb113ba">
   <source>Organizer</source>
 </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>This file could not be read. Please try again or choose a different file.</target></trans-unit>
 </body>
 </file>
 </xliff>

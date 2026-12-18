@@ -1,3 +1,4 @@
+import { checkFileSize } from "@webwriter/widget/messages/shared";
 import { html, nothing, PropertyValues, TemplateResult } from "lit";
 import { LitElementWw, computed, signal } from "@webwriter/lit";
 import { customElement, property, query, state } from "lit/decorators.js";
@@ -38,7 +39,6 @@ import {
 import { AoTextActionsGroup } from "../components/toolbar/toolbar-groups/text-actions";
 import { AoHelpActionsGroup } from "../components/toolbar/toolbar-groups/help-actions";
 
-import type { MsgFn } from "@lit/localize";
 import { localizer } from "@webwriter/lit/localize";
 import { jsonData } from "@webwriter/lit/data";
 import { Permissions } from "@webwriter/lit/permissions";
@@ -101,45 +101,36 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
     "ao-help-actions": AoHelpActionsGroup,
   };
 
-  static convertFrom = {
-    ul: "loadList",
-    ol: "loadList",
-    ".json": "importJson",
+  static conversions = {
+    ul: { from: "loadList", to: "toList" },
+    ol: { from: "loadList" },
   };
 
-  static convertTo = {
-    ul: "toList",
-    ".json": "exportJson",
-    "image/svg+xml": "exportSvg",
-  };
-
-  static override actions = {
-    addNode: {
-      label: (widget: { msg: MsgFn }) => widget.msg("Add concept"),
-      group: "organizer",
-      icon: "Add",
-      intent: "default" as const,
-    },
-    addImage: {
-      label: (widget: { msg: MsgFn }) => widget.msg("Add image"),
-      group: "organizer",
-      icon: "Image",
-      intent: "default" as const,
-    },
-  };
-
-  static override signals = {
-    /** The label text of the concept whose page is open, or an empty string while the map is shown. Not stored in the document. */
-    openConcept: { shape: "string", label: "Open concept" },
-  };
-
-  static override optionGroups = {
-    organizer: {
-      label: (widget: { msg: MsgFn }) => widget.msg("Organizer"),
-      collapsible: true,
-      advanced: false,
-    },
-  };
+  override get options() {
+    return {
+      importJson: { type: "file" as const, accept: ".json", label: { _: "Import JSON", de: "JSON importieren" } },
+      exportJson: { type: "button" as const, label: { _: "Export JSON", de: "JSON exportieren" } },
+      exportSvg: { type: "button" as const, label: { _: "Export SVG", de: "SVG exportieren" } },
+      organizer: {
+        label: this.msg("Organizer"),
+        open: true,
+        controls: {
+          addNode: {
+            type: "button" as const,
+            label: this.msg("Add concept"),
+            icon: "Add",
+            intent: "default" as const,
+          },
+          addImage: {
+            type: "button" as const,
+            label: this.msg("Add image"),
+            icon: "Image",
+            intent: "default" as const,
+          },
+        },
+      },
+    };
+  }
 
   protected override localize = localizer(this, {
     sourceLocale,
@@ -147,15 +138,17 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
     load: (locale) => import(`../../localization/generated/${locale}.ts`),
     drawer: true,
   });
-  /** @internal Localized message lookup, also used by the labels of `actions` and `optionGroups`. */
+  /** @internal Localized message lookup, also used by the labels of `options`. */
   readonly msg = this.localize.msg;
 
   #permissions = new Permissions(this);
 
   #openConcept = signal("");
 
-  /** @internal The readable signals that `static signals` declares. */
-  readonly signals = { openConcept: computed(() => this.#openConcept.get()) };
+  readonly signals = {
+    /** The label text of the concept whose page is open, or an empty string while the map is shown. Not stored in the document. */
+    openConcept: { signal: computed(() => this.#openConcept.get()), shape: "string", label: "Open concept" },
+  };
 
   #data = jsonData(this, {
     defaults: { nodes: [] as readonly Node[], edges: [] as readonly Edge[], images: [] as readonly Image[] },
@@ -233,7 +226,6 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.setAttribute("tabindex", "-1");
     this.addEventListener("focusout", this._onFocusOut);
     this.addEventListener("copy", this._onCopy);
     this.addEventListener("cut", this._onCut);
@@ -332,7 +324,9 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
   }
 
   /** @internal */
-  async importJson(file: File): Promise<() => void> {
+  async importJson([file]: File[]): Promise<() => void> {
+    // Leave room for an embedded 8 MiB media file encoded as a data URL.
+    await checkFileSize(this, file, 12);
     const { nodes, edges, images } = parseOrganizerJson(await file.text(), this.msg);
     return () => this.doc.load(nodes, edges, images);
   }
@@ -402,7 +396,7 @@ export class WebwriterAdvanceOrganizer extends LitElementWw {
   }
 
   private _closeContextMenu(): void {
-    this.focus({ preventScroll: true });
+    this.canvas?.shadowRoot?.querySelector<SVGSVGElement>("svg")?.focus({ preventScroll: true });
     this._contextMenu = null;
   }
 

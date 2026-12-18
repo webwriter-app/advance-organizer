@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `यो फाइल पढ्न सकिएन। फेरि प्रयास गर्नुहोस् वा अर्को फाइल छान्नुहोस्।`,
       's0520016b18aadf60': `दुईतर्फी`,
 's0bc31719aa7a8f43': `काट्नुहोस्`,
 's109991b0423f1512': `बैजनी`,

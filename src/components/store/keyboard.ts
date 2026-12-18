@@ -1,8 +1,7 @@
-import type { MsgFn } from "@lit/localize";
 import { ReactiveController, ReactiveControllerHost } from "lit";
 import { Id, Label, Point } from "../../model/types";
 import {
-  CanvasStores,
+  ImageTarget,
   duplicateSelection,
   insertNode,
   pickAndInsertImages,
@@ -22,9 +21,7 @@ export const MOD_LABEL = /mac|iphone|ipad/i.test(navigator.userAgent)
   ? "⌘"
   : "Ctrl";
 
-interface KeyboardCanvas extends CanvasStores {
-  readonly msg: MsgFn;
-  readonly editable: boolean;
+interface KeyboardCanvas extends ImageTarget {
   readonly editingId: Id | null;
 
   insertPosition(): Point;

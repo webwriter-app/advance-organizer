@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `இந்தக் கோப்பைப் படிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது வேறு கோப்பைத் தேர்ந்தெடுக்கவும்.`,
       's0520016b18aadf60': `இருதிசை`,
 's0bc31719aa7a8f43': `வெட்டு`,
 's109991b0423f1512': `ஊதா`,

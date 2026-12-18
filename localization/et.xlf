@@ -347,6 +347,10 @@
         <source>Add concepts via the toolbar above.</source>
         <target>Lisage mõisted ülal asuva tööriistariba kaudu.</target>
       </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Seda faili ei õnnestunud lugeda. Palun proovi uuesti või vali teine fail.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

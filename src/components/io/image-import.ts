@@ -1,3 +1,6 @@
+import type { MsgFn } from "@lit/localize";
+import { languageOf, loadMessages } from "@webwriter/widget/messages";
+import { checkFileSize, sharedMessages } from "@webwriter/widget/messages/shared";
 import { type Dimension } from "../../model/types";
 
 const MIN_IMAGE_SIDE = 200;
@@ -11,45 +14,57 @@ interface ImportedImage {
   height: number;
 }
 
-export async function importImage(file: File): Promise<ImportedImage> {
-  if (file.type === "image/svg+xml" || file.type === "image/gif") {
-    // Do not compress SVGs or GIFs
-    return embedOriginalImage(file);
+/** Bound the source before encoding it and reject oversized originals even in the fallback. */
+export async function importImage(host: HTMLElement, file: File, msg: MsgFn): Promise<ImportedImage> {
+  await checkFileSize(host, file, 8);
+  const unreadable = () => new Error(msg("This file could not be read. Please try again or choose a different file."));
+  const checkPixels = async ({ width, height }: Dimension) => {
+    if (!width || !height) throw unreadable();
+    if (width * height > 64_000_000) {
+      const messages = await loadMessages(sharedMessages, languageOf(host)).catch(() => sharedMessages.defaults);
+      throw new Error(messages.fileTooLarge("64 MP"));
+    }
+  };
+  if (file.type !== "image/svg+xml" && file.type !== "image/gif") {
+    const bitmap = typeof createImageBitmap === "function" ? await createImageBitmap(file).catch(() => null) : null;
+    if (bitmap) {
+      try {
+        await checkPixels(bitmap);
+        const compressed = await compressImage(bitmap).catch(() => null);
+        if (compressed) return compressed;
+      } finally {
+        bitmap.close();
+      }
+    }
   }
-
-  try {
-    return await compressImage(file);
-  } catch (error) {
-    // Try to embed the original image if compression fails
-    return embedOriginalImage(file);
-  }
+  // Preserve vector graphics, animations and pictures the canvas could not encode.
+  const original = await embedOriginalImage(file).catch(() => null);
+  if (!original) throw unreadable();
+  await checkPixels(original);
+  return original;
 }
 
-async function compressImage(file: File): Promise<ImportedImage> {
-  const bitmap = await createImageBitmap(file);
-  try {
-    const scale = Math.min(
-      1,
-      MAX_ENCODED_SIDE / Math.min(bitmap.width, bitmap.height),
-    );
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
+async function compressImage(bitmap: ImageBitmap): Promise<ImportedImage> {
+  const scale = Math.min(
+    1,
+    MAX_ENCODED_SIDE / Math.min(bitmap.width, bitmap.height),
+    8192 / Math.max(bitmap.width, bitmap.height),
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
 
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Could not get 2d canvas context");
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Could not get 2d canvas context");
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
 
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, ENCODED_TYPE, ENCODED_QUALITY),
-    );
-    if (!blob) throw new Error("Could not encode image");
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, ENCODED_TYPE, ENCODED_QUALITY),
+  );
+  if (!blob) throw new Error("Could not encode image");
 
-    const src = await readAsDataUrl(blob);
-    return { src, width: canvas.width, height: canvas.height };
-  } finally {
-    bitmap.close();
-  }
+  const src = await readAsDataUrl(blob);
+  return { src, width: canvas.width, height: canvas.height };
 }
 
 async function embedOriginalImage(file: File): Promise<ImportedImage> {
@@ -72,7 +87,7 @@ function readAsDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as string);
-    reader.onerror = () => reject(reader.error);
+    reader.onerror = reader.onabort = () => reject(reader.error);
     reader.readAsDataURL(blob);
   });
 }

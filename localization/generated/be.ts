@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Не ўдалося прачытаць файл. Паспрабуйце яшчэ раз або выберыце іншы файл.`,
       's0520016b18aadf60': `Двухбаковае`,
 's0bc31719aa7a8f43': `Вырезать`,
 's109991b0423f1512': `Фіялетавы`,

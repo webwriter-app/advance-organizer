@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Չհաջողվեց կարդալ ֆայլը։ Կրկին փորձեք կամ ընտրեք այլ ֆայլ։`,
       's0520016b18aadf60': `Երկուղղությամբ`,
 's0bc31719aa7a8f43': `Կտրել`,
 's109991b0423f1512': `Մանուշակագույն`,

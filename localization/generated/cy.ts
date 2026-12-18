@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Nid oedd modd darllen y ffeil. Rhowch gynnig arall arni neu dewiswch ffeil arall.`,
       's0520016b18aadf60': `Dau gyfeiriad`,
 's0bc31719aa7a8f43': `Torri`,
 's109991b0423f1512': `Fioled`,
