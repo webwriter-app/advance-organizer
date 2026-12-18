@@ -347,6 +347,10 @@
         <source>Add concepts via the toolbar above.</source>
         <target>Voeg concepten toe via de werkbalk hierboven.</target>
       </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Dit bestand kon niet worden gelezen. Probeer het opnieuw of kies een ander bestand.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

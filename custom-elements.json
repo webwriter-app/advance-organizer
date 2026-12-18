@@ -121,39 +121,17 @@
             },
             {
               "kind": "field",
-              "name": "convertFrom",
+              "name": "conversions",
               "type": {
                 "text": "object"
               },
               "static": true,
-              "default": "{ ul: \"loadList\", ol: \"loadList\", \".json\": \"importJson\", }"
+              "default": "{ ul: { from: \"loadList\", to: \"toList\" }, ol: { from: \"loadList\" }, }"
             },
             {
               "kind": "field",
-              "name": "convertTo",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ ul: \"toList\", \".json\": \"exportJson\", \"image/svg+xml\": \"exportSvg\", }"
-            },
-            {
-              "kind": "field",
-              "name": "actions",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ addNode: { label: (widget: { msg: MsgFn }) => widget.msg(\"Add concept\"), group: \"organizer\", icon: \"Add\", intent: \"default\" as const, }, addImage: { label: (widget: { msg: MsgFn }) => widget.msg(\"Add image\"), group: \"organizer\", icon: \"Image\", intent: \"default\" as const, }, }"
-            },
-            {
-              "kind": "field",
-              "name": "optionGroups",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ organizer: { label: (widget: { msg: MsgFn }) => widget.msg(\"Organizer\"), collapsible: true, advanced: false, }, }"
+              "name": "options",
+              "readonly": true
             },
             {
               "kind": "field",

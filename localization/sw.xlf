@@ -266,6 +266,10 @@
 <trans-unit id="sb3a97475cf766cba">
   <source>Add concepts via the toolbar above.</source>
 <target>Ongeza dhana kwa kutumia upau wa zana ulio juu.</target></trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Faili haikuweza kusomwa. Jaribu tena au uchague faili nyingine.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

@@ -1,13 +1,13 @@
 import { ReactiveControllerHost } from "lit";
 import { countImageItems, filterImageFiles } from "../io/image-import";
-import { CanvasStores, insertImages } from "./insert";
+import { ImageTarget, insertImages } from "./insert";
 import { ZoomController } from "./zoom";
 
 export class DropController {
   private _imageCount: number | null = null;
 
   constructor(
-    private readonly host: ReactiveControllerHost & CanvasStores,
+    private readonly host: ReactiveControllerHost & ImageTarget,
     private readonly zoom: ZoomController,
   ) {}
 

@@ -347,6 +347,10 @@
         <source>Add concepts via the toolbar above.</source>
         <target>A fenti eszköztár segítségével adhat hozzá fogalmakat.</target>
       </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>A fájl nem olvasható. Kérjük, próbálja meg újra, vagy válasszon egy másik fájlt.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

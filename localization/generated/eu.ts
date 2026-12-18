@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ezin izan da fitxategia irakurri. Saiatu berriro edo aukeratu beste fitxategi bat.`,
       's0520016b18aadf60': `Bi noranzkoetan`,
 's0bc31719aa7a8f43': `Moztu`,
 's109991b0423f1512': `Morea`,

@@ -263,6 +263,10 @@
   <source>The file is not a valid advance organizer.</source>
         <target>El fitxer no és un organitzador previ vàlid.</target>
 </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>No s’ha pogut llegir el fitxer. Torna-ho a provar o tria un altre fitxer.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

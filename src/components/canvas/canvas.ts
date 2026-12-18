@@ -76,6 +76,9 @@ export class AoCanvas extends LitElementWw {
   override accessor editable = true;
 
   @state()
+  accessor imageError = "";
+
+  @state()
   private accessor _mode: InteractionMode = { kind: "idle" };
 
   @state()
@@ -298,6 +301,7 @@ export class AoCanvas extends LitElementWw {
           </g>
         </g>
       </svg>
+      ${this.editable && this.imageError ? html`<p class="image-error" role="alert">${this.imageError}</p>` : nothing}
       <ao-zoom-controls
         minZoom=${AoCanvas.MIN_ZOOM}
         maxZoom=${AoCanvas.MAX_ZOOM}

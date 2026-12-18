@@ -269,6 +269,10 @@
   <source>The file is not a valid advance organizer.</source>
   <target>Tệp không phải là công cụ tổ chức định hướng hợp lệ.</target>
 </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Không thể đọc tệp này. Hãy thử lại hoặc chọn tệp khác.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faylka lama akhrin karin. Mar kale isku day ama dooro fayl kale.`,
       's0520016b18aadf60': `Labada dhinac`,
 's0bc31719aa7a8f43': `Jar`,
 's109991b0423f1512': `Guduud`,

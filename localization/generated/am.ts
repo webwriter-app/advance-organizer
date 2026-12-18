@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `ፋይሉን ማንበብ አልተቻለም። እንደገና ይሞክሩ ወይም ሌላ ፋይል ይምረጡ።`,
       's0520016b18aadf60': `ሁለት አቅጣጫ`,
 's0bc31719aa7a8f43': `ቁረጥ`,
 's109991b0423f1512': `ወይን ጠጅ`,

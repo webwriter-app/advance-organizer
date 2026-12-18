@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Klarte ikkje å lese fila. Prøv igjen eller vel ei anna fil.`,
       's0520016b18aadf60': `Toveis`,
 's0bc31719aa7a8f43': `Klipp`,
 's109991b0423f1512': `Fiolett`,

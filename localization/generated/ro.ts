@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Acest fișier nu a putut fi citit. Vă rugăm să încercați din nou sau să alegeți un alt fișier.`,
       's0520016b18aadf60': `Bidirecțional`,
 's0bc31719aa7a8f43': `Tăiere`,
 's109991b0423f1512': `Violet`,

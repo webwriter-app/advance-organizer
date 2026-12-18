@@ -9,6 +9,18 @@ export const canvasStyles = css`
     min-height: 240px;
   }
 
+  .image-error {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 8px;
+    background: Canvas;
+    color: CanvasText;
+    padding: 0.4em;
+    border: 1px solid currentColor;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+
   :host(.resizing),
   :host(.resizing) * {
     cursor: var(--ao-resize-cursor, default) !important;

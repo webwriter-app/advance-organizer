@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Датотеката не можеше да се прочита. Обиди се повторно или избери друга датотека.`,
       's0520016b18aadf60': `Двосмерно`,
 's0bc31719aa7a8f43': `Исеци`,
 's109991b0423f1512': `Виолетова`,

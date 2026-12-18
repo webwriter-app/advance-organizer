@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Šio failo nepavyko perskaityti. Prašome pabandyti dar kartą arba pasirinkti kitą failą.`,
       's0520016b18aadf60': `Dviejų krypčių`,
 's0bc31719aa7a8f43': `Iškirpti`,
 's109991b0423f1512': `Violetinė`,

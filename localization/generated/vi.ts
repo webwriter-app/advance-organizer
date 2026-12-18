@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Không thể đọc tệp này. Hãy thử lại hoặc chọn tệp khác.`,
       's0520016b18aadf60': `Hai chiều`,
 's0bc31719aa7a8f43': `Cắt`,
 's109991b0423f1512': `Tím`,

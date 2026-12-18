@@ -347,6 +347,10 @@
         <source>Add concepts via the toolbar above.</source>
         <target>상단의 도구 모음을 통해 개념을 추가하세요.</target>
       </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>이 파일을 읽을 수 없습니다. 다시 시도하거나 다른 파일을 선택해 주세요.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

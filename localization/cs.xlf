@@ -347,6 +347,10 @@
         <source>Add concepts via the toolbar above.</source>
         <target>Přidejte pojmy pomocí panelu nástrojů nahoře.</target>
       </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Tento soubor nelze přečíst. Zkuste to znovu nebo vyberte jiný soubor.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

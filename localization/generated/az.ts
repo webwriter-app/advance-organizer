@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faylı oxumaq mümkün olmadı. Yenidən cəhd edin və ya başqa fayl seçin.`,
       's0520016b18aadf60': `İkiistiqamətli`,
 's0bc31719aa7a8f43': `Kəs`,
 's109991b0423f1512': `Bənövşəyi`,

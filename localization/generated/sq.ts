@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Skedari nuk u lexua dot. Provo përsëri ose zgjidh një skedar tjetër.`,
       's0520016b18aadf60': `Dydrejtimësh`,
 's0bc31719aa7a8f43': `Prit`,
 's109991b0423f1512': `Vjollcë`,

@@ -19,10 +19,16 @@ import {
 } from "../io/image-import";
 import { INSERT_GAP } from "./helper";
 
-export interface CanvasStores {
+interface CanvasStores {
   doc: DocumentController;
   selection: SelectionController;
   pages: PageController;
+}
+
+export interface ImageTarget extends HTMLElement, CanvasStores {
+  readonly msg: MsgFn;
+  readonly editable: boolean;
+  imageError: string;
 }
 
 type ItemStores = Pick<CanvasStores, "doc" | "selection">;
@@ -74,14 +80,16 @@ export function duplicateSelection(stores: CanvasStores): void {
 export async function insertImages(
   files: File[],
   position: Point,
-  stores: ItemStores,
+  stores: ImageTarget,
 ): Promise<void> {
   const inserted = new Set<Id>();
   let offset = 0;
 
+  stores.imageError = "";
   for (const file of files) {
     try {
-      const imported = await importImage(file);
+      const imported = await importImage(stores, file, stores.msg);
+      if (!stores.isConnected || !stores.editable) return;
       const image = stores.doc.addImage({
         dimension: displayDimension(imported),
         position: { x: position.x + offset, y: position.y + offset },
@@ -90,7 +98,7 @@ export async function insertImages(
       inserted.add(image.id);
       offset += INSERT_GAP;
     } catch (error) {
-      console.error(`Could not insert ${file.name}`, error);
+      stores.imageError = (error as Error).message;
     }
   }
 
@@ -99,7 +107,7 @@ export async function insertImages(
 
 export async function pickAndInsertImages(
   position: Point,
-  stores: ItemStores,
+  stores: ImageTarget,
 ): Promise<void> {
   const files = await pickImageFiles();
   if (files.length === 0) return;

@@ -266,6 +266,10 @@
 <trans-unit id="sb3a97475cf766cba">
   <source>Add concepts via the toolbar above.</source>
 <target>Ychwanegwch gysyniadau drwy’r bar offer uchod.</target></trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Nid oedd modd darllen y ffeil. Rhowch gynnig arall arni neu dewiswch ffeil arall.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

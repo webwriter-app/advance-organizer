@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Tätä tiedostoa ei voitu lukea. Yritä uudelleen tai valitse toinen tiedosto.`,
       's0520016b18aadf60': `Kaksisuuntainen`,
 's0bc31719aa7a8f43': `Leikkaa`,
 's109991b0423f1512': `Violetti`,

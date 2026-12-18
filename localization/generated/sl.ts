@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Te datoteke ni bilo mogoče prebrati. Poskusite znova ali izberite drugo datoteko.`,
       's0520016b18aadf60': `Dvosmerno`,
 's0bc31719aa7a8f43': `Izreži`,
 's109991b0423f1512': `Vijolična`,

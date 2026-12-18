@@ -57,6 +57,8 @@ export class LabelEditController implements ReactiveController {
   onKeydown(e: KeyboardEvent): void {
     if (!this._editingId) return;
     if (!isEditorElement(e.target)) return;
+    e.stopPropagation();
+    if (e.isComposing || e.defaultPrevented) return;
 
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
@@ -67,7 +69,6 @@ export class LabelEditController implements ReactiveController {
       this.cancel();
       this._focusCanvas();
     }
-    e.stopPropagation();
   }
 
   onFocusOut(e: FocusEvent): void {

@@ -266,6 +266,10 @@
 <trans-unit id="sb3a97475cf766cba">
   <source>Add concepts via the toolbar above.</source>
 <target>উপরের টুলবার দিয়ে ধারণা যোগ করুন।</target></trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>এই ফাইলটি পড়া যায়নি। আবার চেষ্টা করুন অথবা অন্য ফাইল বেছে নিন।</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

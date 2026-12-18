@@ -263,6 +263,10 @@
   <source>The file is not a valid advance organizer.</source>
         <target>Die lêer is nie ’n geldige voorskou-organiseerder nie.</target>
 </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Hierdie lêer kon nie gelees word nie. Probeer weer of kies ’n ander lêer.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

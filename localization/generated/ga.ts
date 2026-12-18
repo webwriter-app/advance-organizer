@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Níorbh fhéidir an comhad a léamh. Bain triail eile as nó roghnaigh comhad eile.`,
       's0520016b18aadf60': `Déthreoch`,
 's0bc31719aa7a8f43': `Gearr`,
 's109991b0423f1512': `Corcra`,

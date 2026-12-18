@@ -150,6 +150,7 @@ describe("<webwriter-advance-organizer> in read mode", function () {
     const touch = (el: Element, type: string, pos: object) => fire(el, type, pos, { pointerId: 61, pointerType: "touch", buttons: type === "pointerup" ? 0 : 1 });
 
     it("makes a node with a page a labelled tab stop and no other node", function () {
+      must(!w.hasAttribute("tabindex"), "the host must keep its shadow controls in sequential focus order");
       const n2 = nodeEl(w, "n2"), n3 = nodeEl(w, "n3");
       must(n2.getAttribute("tabindex") === "0" && n2.getAttribute("role") === "button" && n2.getAttribute("aria-label") === "B", "n2 attributes");
       must(!n3.hasAttribute("tabindex") && !n3.hasAttribute("role"), "n3 attributes");

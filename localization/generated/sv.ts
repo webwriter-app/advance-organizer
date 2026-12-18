@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Den här filen kunde inte läsas. Försök igen eller välj en annan fil.`,
       's0520016b18aadf60': `Dubbelriktad`,
 's0bc31719aa7a8f43': `Klipp`,
 's109991b0423f1512': `Violett`,

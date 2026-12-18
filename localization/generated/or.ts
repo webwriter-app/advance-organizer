@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `ଏହି ଫାଇଲ୍ ପଢ଼ିହେଲା ନାହିଁ। ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ କିମ୍ବା ଅନ୍ୟ ଫାଇଲ୍ ବାଛନ୍ତୁ।`,
       's0520016b18aadf60': `ଦ୍ୱିମୁଖୀ`,
 's0bc31719aa7a8f43': `କାଟନ୍ତୁ`,
 's109991b0423f1512': `ବାଇଗଣୀ`,
